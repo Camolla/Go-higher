@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <title>Salta e Sali</title>
+  <style>
+    body { margin: 0; background: #222; }
+    canvas { display: block; margin: auto; background: skyblue; }
+  </style>
+</head>
+<body>
+
+<canvas id="game" width="400" height="600"></canvas>
+
+<script>
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+
+let player = {
+  x: 180,
+  y: 500,
+  w: 40,
+  h: 40,
+  vy: 0,
+  speed: 4,
+  jump: -12
+};
+
+let gravity = 0.6;
+let keys = {};
+
+document.addEventListener("keydown", e => keys[e.key] = true);
+document.addEventListener("keyup", e => keys[e.key] = false);
+
+function update() {
+  // Movimento
+  if (keys["ArrowLeft"]) player.x -= player.speed;
+  if (keys["ArrowRight"]) player.x += player.speed;
+
+  // Salto
+  if (keys["ArrowUp"] && player.y >= 500) {
+    player.vy = player.jump;
+  }
+
+  // Gravità
+  player.vy += gravity;
+  player.y += player.vy;
+
+  // Limite schermo
+  if (player.y > 500) {
+    player.y = 500;
+    player.vy = 0;
+  }
+
+  draw();
+  requestAnimationFrame(update);
+}
+
+function draw() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  // Player
+  ctx.fillStyle = "yellow";
+  ctx.fillRect(player.x, player.y, player.w, player.h);
+
+  // Faccia
+  ctx.fillStyle = "black";
+  ctx.fillText("😃", player.x + 5, player.y + 30);
+}
+
+update();
+</script>
+
+</body>
+</html>
